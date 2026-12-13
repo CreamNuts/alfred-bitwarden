@@ -1,0 +1,8 @@
+/target
+/dist
+.DS_Store
+
+__pycache__/
+*.pyc
+/workflow/prefs*.plist
+/workflow/Vault.alfredui/bwui

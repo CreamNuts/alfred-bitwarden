@@ -1,0 +1,1663 @@
+{
+ "bundleid": "com.creamnuts.alfred.bitwarden",
+ "variablesconfig": {
+  "initialized": {
+   "default": "0"
+  },
+  "bwui_secret": {
+   "default": "",
+   "scriptenv": true
+  },
+  "pane": {
+   "default": "busy"
+  },
+  "sel": {
+   "default": ""
+  },
+  "bw_language": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "bwport": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "bw_path": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "clipboard_secs": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "autolock_mins": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "lock_on_screen_lock": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "sync_mins": {
+   "src": "variable",
+   "scriptenv": true
+  },
+  "touchid": {
+   "src": "variable",
+   "scriptenv": true
+  }
+ },
+ "pulse": {
+  "src": "./bwui-run.sh",
+  "args": [
+   "pulse",
+   "{var:initialized}"
+  ],
+  "now": true,
+  "interval": 1,
+  "intervalmode": "delay"
+ },
+ "window": {
+  "title": "Bitwarden",
+  "size": {
+   "width": 440,
+   "height": 24
+  },
+  "padding": 12,
+  "root": {
+   "id": "paneStack",
+   "type": "view",
+   "layout": "stack",
+   "components": [
+    {
+     "type": "view",
+     "layout": "border",
+     "spacing": 10,
+     "components": [
+      {
+       "type": "view",
+       "layout": "border",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 3,
+         "components": [
+          {
+           "type": "view",
+           "layout": "border",
+           "spacing": 0,
+           "components": [
+            {
+             "constraints": {
+              "region": "left"
+             },
+             "id": "tabBar",
+             "type": "view",
+             "layout": "inline",
+             "direction": "horizontal",
+             "spacing": 2,
+             "padding": 2,
+             "cornerradius": 8,
+             "cliptobounds": true,
+             "background": "#8080801e",
+             "border": {
+              "width": 1,
+              "colour": "#8080802a"
+             },
+             "components": [
+              {
+               "id": "tab_all",
+               "type": "view",
+               "layout": "inline",
+               "direction": "horizontal",
+               "padding": 2,
+               "cornerradius": 6,
+               "cliptobounds": true,
+               "background": "controlAccentColor",
+               "components": [
+                {
+                 "constraints": {
+                  "insets": {
+                   "left": 5,
+                   "right": 5
+                  }
+                 },
+                 "id": "tab_all_btn",
+                 "type": "button",
+                 "text": "All  ⌘1",
+                 "shortcut": "⌘1",
+                 "bordered": false,
+                 "font": {
+                  "size": 12,
+                  "weight": "semibold"
+                 },
+                 "contenttintcolour": "#ffffff",
+                 "events": [
+                  {
+                   "triggers": "actioned",
+                   "action": {
+                    "type": "script",
+                    "src": "./bwui-run.sh",
+                    "args": [
+                     "tab",
+                     "all"
+                    ],
+                    "async": true
+                   }
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "tab_fav",
+               "type": "view",
+               "layout": "inline",
+               "direction": "horizontal",
+               "padding": 2,
+               "cornerradius": 6,
+               "cliptobounds": true,
+               "components": [
+                {
+                 "constraints": {
+                  "insets": {
+                   "left": 5,
+                   "right": 5
+                  }
+                 },
+                 "id": "tab_fav_btn",
+                 "type": "button",
+                 "text": "Favorites  ⌘2",
+                 "shortcut": "⌘2",
+                 "bordered": false,
+                 "font": {
+                  "size": 12,
+                  "weight": "medium"
+                 },
+                 "contenttintcolour": "secondaryLabelColor",
+                 "events": [
+                  {
+                   "triggers": "actioned",
+                   "action": {
+                    "type": "script",
+                    "src": "./bwui-run.sh",
+                    "args": [
+                     "tab",
+                     "fav"
+                    ],
+                    "async": true
+                   }
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "tab_login",
+               "type": "view",
+               "layout": "inline",
+               "direction": "horizontal",
+               "padding": 2,
+               "cornerradius": 6,
+               "cliptobounds": true,
+               "components": [
+                {
+                 "constraints": {
+                  "insets": {
+                   "left": 5,
+                   "right": 5
+                  }
+                 },
+                 "id": "tab_login_btn",
+                 "type": "button",
+                 "text": "Logins  ⌘3",
+                 "shortcut": "⌘3",
+                 "bordered": false,
+                 "font": {
+                  "size": 12,
+                  "weight": "medium"
+                 },
+                 "contenttintcolour": "secondaryLabelColor",
+                 "events": [
+                  {
+                   "triggers": "actioned",
+                   "action": {
+                    "type": "script",
+                    "src": "./bwui-run.sh",
+                    "args": [
+                     "tab",
+                     "login"
+                    ],
+                    "async": true
+                   }
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "tab_card",
+               "type": "view",
+               "layout": "inline",
+               "direction": "horizontal",
+               "padding": 2,
+               "cornerradius": 6,
+               "cliptobounds": true,
+               "components": [
+                {
+                 "constraints": {
+                  "insets": {
+                   "left": 5,
+                   "right": 5
+                  }
+                 },
+                 "id": "tab_card_btn",
+                 "type": "button",
+                 "text": "Cards  ⌘4",
+                 "shortcut": "⌘4",
+                 "bordered": false,
+                 "font": {
+                  "size": 12,
+                  "weight": "medium"
+                 },
+                 "contenttintcolour": "secondaryLabelColor",
+                 "events": [
+                  {
+                   "triggers": "actioned",
+                   "action": {
+                    "type": "script",
+                    "src": "./bwui-run.sh",
+                    "args": [
+                     "tab",
+                     "card"
+                    ],
+                    "async": true
+                   }
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "tab_identity",
+               "type": "view",
+               "layout": "inline",
+               "direction": "horizontal",
+               "padding": 2,
+               "cornerradius": 6,
+               "cliptobounds": true,
+               "components": [
+                {
+                 "constraints": {
+                  "insets": {
+                   "left": 5,
+                   "right": 5
+                  }
+                 },
+                 "id": "tab_identity_btn",
+                 "type": "button",
+                 "text": "IDs  ⌘5",
+                 "shortcut": "⌘5",
+                 "bordered": false,
+                 "font": {
+                  "size": 12,
+                  "weight": "medium"
+                 },
+                 "contenttintcolour": "secondaryLabelColor",
+                 "events": [
+                  {
+                   "triggers": "actioned",
+                   "action": {
+                    "type": "script",
+                    "src": "./bwui-run.sh",
+                    "args": [
+                     "tab",
+                     "identity"
+                    ],
+                    "async": true
+                   }
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "tab_note",
+               "type": "view",
+               "layout": "inline",
+               "direction": "horizontal",
+               "padding": 2,
+               "cornerradius": 6,
+               "cliptobounds": true,
+               "components": [
+                {
+                 "constraints": {
+                  "insets": {
+                   "left": 5,
+                   "right": 5
+                  }
+                 },
+                 "id": "tab_note_btn",
+                 "type": "button",
+                 "text": "Notes  ⌘6",
+                 "shortcut": "⌘6",
+                 "bordered": false,
+                 "font": {
+                  "size": 12,
+                  "weight": "medium"
+                 },
+                 "contenttintcolour": "secondaryLabelColor",
+                 "events": [
+                  {
+                   "triggers": "actioned",
+                   "action": {
+                    "type": "script",
+                    "src": "./bwui-run.sh",
+                    "args": [
+                     "tab",
+                     "note"
+                    ],
+                    "async": true
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "Bitwarden…",
+           "font": {
+            "size": 11,
+            "monospaced": "digits"
+           },
+           "id": "headerSummary",
+           "colour": "secondaryLabelColor",
+           "linebreak": "truncatetail"
+          }
+         ],
+         "constraints": {
+          "region": "left"
+         }
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "horizontal",
+         "spacing": 6,
+         "components": [
+          {
+           "id": "genBtn",
+           "type": "button",
+           "text": "Generate",
+           "shortcut": "⌘G",
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "gen-open"
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "id": "syncBtn",
+           "type": "button",
+           "text": "Sync",
+           "shortcut": "⌘R",
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "sync"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "id": "lockBtn",
+           "type": "button",
+           "text": "Lock",
+           "shortcut": "⌘L",
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "lock"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ],
+         "constraints": {
+          "region": "right",
+          "position": "centre"
+         }
+        }
+       ],
+       "constraints": {
+        "region": "top"
+       }
+      },
+      {
+       "type": "view",
+       "layout": "border",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "view",
+         "layout": "border",
+         "spacing": 8,
+         "components": [
+          {
+           "type": "imageview",
+           "contenttintcolour": "secondaryLabelColor",
+           "image": {
+            "type": "symbol",
+            "src": "magnifyingglass",
+            "size": {
+             "width": 14
+            }
+           },
+           "constraints": {
+            "region": "left",
+            "position": "centre",
+            "size": 15
+           }
+          },
+          {
+           "constraints": {
+            "region": "centre"
+           },
+           "id": "searchField",
+           "type": "textfield",
+           "text": "",
+           "placeholder": "Search by name, username, site or folder",
+           "textinsets": {
+            "horizontal": 8,
+            "vertical": 4
+           },
+           "events": [
+            {
+             "triggers": "changed",
+             "action": {
+              "type": "function",
+              "src": "vaultList",
+              "args": "filterdata"
+             }
+            },
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "copy",
+               "main",
+               "{value:vaultList.selected.iid}",
+               "close"
+              ]
+             }
+            }
+           ]
+          }
+         ],
+         "constraints": {
+          "region": "top"
+         }
+        },
+        {
+         "constraints": {
+          "region": "centre"
+         },
+         "id": "vaultList",
+         "type": "dataview",
+         "spacing": 2,
+         "placeholder": "No matching items",
+         "cell": {
+          "height": 44,
+          "init": {
+           "cBg.background": null,
+           "cTitle.colour": "labelColor",
+           "cSub.colour": "secondaryLabelColor",
+           "cMeta.colour": "secondaryLabelColor"
+          },
+          "selected": {
+           "cBg.background": "alfredSelectedResultBackgroundColor",
+           "cTitle.colour": "alfredSelectedResultTextColor",
+           "cSub.colour": "alfredSelectedResultTextColor",
+           "cMeta.colour": "alfredSelectedResultTextColor"
+          },
+          "root": {
+           "id": "cBg",
+           "type": "view",
+           "layout": "border",
+           "padding": 7,
+           "spacing": 10,
+           "cornerradius": 7,
+           "cliptobounds": true,
+           "components": [
+            {
+             "type": "imageview",
+             "contenttintcolour": "systemBlueColor",
+             "image": {
+              "type": "symbol",
+              "src": "key.fill",
+              "size": {
+               "width": 15
+              }
+             },
+             "constraints": {
+              "region": "left",
+              "position": "centre",
+              "size": 20
+             },
+             "id": "cIcon"
+            },
+            {
+             "type": "view",
+             "layout": "inline",
+             "direction": "vertical",
+             "spacing": 2,
+             "components": [
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 13,
+                "weight": "semibold"
+               },
+               "id": "cTitle",
+               "linebreak": "truncatetail"
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11
+               },
+               "id": "cSub",
+               "colour": "secondaryLabelColor",
+               "linebreak": "truncatetail"
+              }
+             ],
+             "constraints": {
+              "region": "centre",
+              "position": "centre",
+              "stretch": "horizontal"
+             }
+            },
+            {
+             "type": "view",
+             "layout": "inline",
+             "direction": "vertical",
+             "spacing": 3,
+             "components": [
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 10,
+                "weight": "semibold"
+               },
+               "id": "cBadge",
+               "textalign": "right",
+               "linebreak": "truncatetail"
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 10
+               },
+               "id": "cMeta",
+               "colour": "secondaryLabelColor",
+               "textalign": "right",
+               "linebreak": "truncatetail"
+              }
+             ],
+             "constraints": {
+              "region": "right",
+              "position": "centre",
+              "size": {
+               "width": 112
+              }
+             }
+            }
+           ]
+          }
+         },
+         "events": [
+          {
+           "triggers": "changed",
+           "action": {
+            "type": "script",
+            "src": "./bwui-run.sh",
+            "args": [
+             "select",
+             "{value:vaultList.selected.iid}"
+            ],
+            "async": true
+           }
+          },
+          {
+           "triggers": [
+            "actioned",
+            "doubleclicked"
+           ],
+           "action": {
+            "type": "script",
+            "src": "./bwui-run.sh",
+            "args": [
+             "copy",
+             "main",
+             "{value:vaultList.selected.iid}",
+             "close"
+            ]
+           }
+          }
+         ],
+         "data": {
+          "type": "basic",
+          "filter": {
+           "type": "basic",
+           "args": "match",
+           "match": "{value:searchField.text}",
+           "matchmode": "wordmatchanyorder"
+          },
+          "src": []
+         }
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 8,
+         "components": [
+          {
+           "type": "view",
+           "layout": "inline",
+           "direction": "vertical",
+           "spacing": 5,
+           "components": [
+            {
+             "type": "view",
+             "layout": "border",
+             "spacing": 8,
+             "components": [
+              {
+               "type": "imageview",
+               "contenttintcolour": "systemBlueColor",
+               "image": {
+                "type": "symbol",
+                "src": "key.fill",
+                "size": {
+                 "width": 16
+                }
+               },
+               "constraints": {
+                "region": "left",
+                "position": "centre",
+                "size": 20
+               },
+               "id": "dIcon"
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 13,
+                "weight": "semibold"
+               },
+               "id": "dTitle",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "centre",
+                "stretch": "horizontal"
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11
+               },
+               "id": "dMeta",
+               "colour": "secondaryLabelColor",
+               "textalign": "right",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "right",
+                "position": "centre",
+                "size": {
+                 "width": 260
+                }
+               }
+              }
+             ]
+            },
+            {
+             "type": "view",
+             "layout": "border",
+             "spacing": 10,
+             "components": [
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11
+               },
+               "id": "dLbl1",
+               "colour": "secondaryLabelColor",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "left",
+                "position": "centre",
+                "size": {
+                 "width": 78
+                }
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 12,
+                "monospaced": "digits"
+               },
+               "id": "dVal1",
+               "linebreak": "truncatemiddle",
+               "constraints": {
+                "region": "centre",
+                "stretch": "horizontal"
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11,
+                "weight": "medium"
+               },
+               "id": "dKey1",
+               "colour": "secondaryLabelColor",
+               "textalign": "right",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "right",
+                "position": "centre",
+                "size": {
+                 "width": 34
+                }
+               }
+              }
+             ],
+             "id": "dRow1"
+            },
+            {
+             "type": "view",
+             "layout": "border",
+             "spacing": 10,
+             "components": [
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11
+               },
+               "id": "dLbl2",
+               "colour": "secondaryLabelColor",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "left",
+                "position": "centre",
+                "size": {
+                 "width": 78
+                }
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 12,
+                "monospaced": "digits"
+               },
+               "id": "dVal2",
+               "linebreak": "truncatemiddle",
+               "constraints": {
+                "region": "centre",
+                "stretch": "horizontal"
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11,
+                "weight": "medium"
+               },
+               "id": "dKey2",
+               "colour": "secondaryLabelColor",
+               "textalign": "right",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "right",
+                "position": "centre",
+                "size": {
+                 "width": 34
+                }
+               }
+              }
+             ],
+             "id": "dRow2"
+            },
+            {
+             "type": "view",
+             "layout": "border",
+             "spacing": 10,
+             "components": [
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11
+               },
+               "id": "dLbl3",
+               "colour": "secondaryLabelColor",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "left",
+                "position": "centre",
+                "size": {
+                 "width": 78
+                }
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 12,
+                "monospaced": "digits"
+               },
+               "id": "dVal3",
+               "linebreak": "truncatemiddle",
+               "constraints": {
+                "region": "centre",
+                "stretch": "horizontal"
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11,
+                "weight": "medium"
+               },
+               "id": "dKey3",
+               "colour": "secondaryLabelColor",
+               "textalign": "right",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "right",
+                "position": "centre",
+                "size": {
+                 "width": 34
+                }
+               }
+              }
+             ],
+             "id": "dRow3"
+            },
+            {
+             "type": "view",
+             "layout": "border",
+             "spacing": 10,
+             "components": [
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11
+               },
+               "id": "dLbl4",
+               "colour": "secondaryLabelColor",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "left",
+                "position": "centre",
+                "size": {
+                 "width": 78
+                }
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 12,
+                "monospaced": "digits"
+               },
+               "id": "dVal4",
+               "linebreak": "truncatemiddle",
+               "constraints": {
+                "region": "centre",
+                "stretch": "horizontal"
+               }
+              },
+              {
+               "type": "label",
+               "text": "",
+               "font": {
+                "size": 11,
+                "weight": "medium"
+               },
+               "id": "dKey4",
+               "colour": "secondaryLabelColor",
+               "textalign": "right",
+               "linebreak": "truncatetail",
+               "constraints": {
+                "region": "right",
+                "position": "centre",
+                "size": {
+                 "width": 34
+                }
+               }
+              }
+             ],
+             "id": "dRow4"
+            }
+           ],
+           "id": "detailCard",
+           "padding": 10,
+           "cornerradius": 8,
+           "background": "#8080800f",
+           "border": {
+            "width": 1,
+            "colour": "#8080802a"
+           }
+          },
+          {
+           "type": "view",
+           "layout": "border",
+           "spacing": 10,
+           "components": [
+            {
+             "type": "label",
+             "text": "",
+             "font": {
+              "size": 11
+             },
+             "id": "footerMsg",
+             "colour": "secondaryLabelColor",
+             "linebreak": "truncatetail",
+             "constraints": {
+              "region": "centre",
+              "stretch": "horizontal"
+             }
+            },
+            {
+             "type": "view",
+             "layout": "inline",
+             "direction": "horizontal",
+             "spacing": 6,
+             "components": [
+              {
+               "type": "label",
+               "text": "⌘I Reveal",
+               "font": {
+                "size": 11
+               },
+               "id": "revealHint",
+               "colour": "tertiaryLabelColor",
+               "linebreak": "truncatetail"
+              },
+              {
+               "id": "webBtn",
+               "type": "button",
+               "text": "Web vault",
+               "shortcut": "⌘E",
+               "events": [
+                {
+                 "triggers": "actioned",
+                 "action": {
+                  "type": "script",
+                  "src": "./bwui-run.sh",
+                  "args": [
+                   "web",
+                   "{value:vaultList.selected.iid}"
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "id": "pasteBtn",
+               "type": "button",
+               "text": "Paste  ⌥↩",
+               "shortcut": "⌥↩",
+               "events": [
+                {
+                 "triggers": "actioned",
+                 "action": {
+                  "type": "script",
+                  "src": "./bwui-run.sh",
+                  "args": [
+                   "paste",
+                   "{value:vaultList.selected.iid}"
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "id": "primaryBtn",
+               "type": "button",
+               "text": "Copy password  ↩",
+               "events": [
+                {
+                 "triggers": "actioned",
+                 "action": {
+                  "type": "script",
+                  "src": "./bwui-run.sh",
+                  "args": [
+                   "copy",
+                   "main",
+                   "{value:vaultList.selected.iid}",
+                   "close"
+                  ]
+                 }
+                }
+               ]
+              }
+             ],
+             "constraints": {
+              "region": "right",
+              "position": "centre"
+             }
+            }
+           ]
+          }
+         ],
+         "constraints": {
+          "region": "bottom"
+         }
+        }
+       ],
+       "constraints": {
+        "region": "centre"
+       },
+       "shortcuts": [
+        {
+         "shortcut": "↑",
+         "action": {
+          "type": "function",
+          "src": "vaultList",
+          "args": "selectup"
+         }
+        },
+        {
+         "shortcut": "↓",
+         "action": {
+          "type": "function",
+          "src": "vaultList",
+          "args": "selectdown"
+         }
+        },
+        {
+         "shortcut": "⌘U",
+         "action": {
+          "type": "script",
+          "src": "./bwui-run.sh",
+          "args": [
+           "copy",
+           "u",
+           "{value:vaultList.selected.iid}"
+          ]
+         }
+        },
+        {
+         "shortcut": "⌘T",
+         "action": {
+          "type": "script",
+          "src": "./bwui-run.sh",
+          "args": [
+           "copy",
+           "t",
+           "{value:vaultList.selected.iid}"
+          ]
+         }
+        },
+        {
+         "shortcut": "⌘O",
+         "action": {
+          "type": "script",
+          "src": "./bwui-run.sh",
+          "args": [
+           "copy",
+           "o",
+           "{value:vaultList.selected.iid}"
+          ]
+         }
+        },
+        {
+         "shortcut": "⌘I",
+         "action": {
+          "type": "script",
+          "src": "./bwui-run.sh",
+          "args": [
+           "reveal",
+           "{value:vaultList.selected.iid}"
+          ]
+         }
+        },
+        {
+         "shortcut": "⌘S",
+         "action": {
+          "type": "script",
+          "src": "./bwui-run.sh",
+          "args": [
+           "fav",
+           "{value:vaultList.selected.iid}"
+          ],
+          "async": true
+         }
+        },
+        {
+         "shortcut": "⌘F",
+         "action": {
+          "type": "json",
+          "src": {
+           "update": {
+            "ids": {
+             "searchField": {
+              "focus": true
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "id": "listPane",
+     "hidden": true
+    },
+    {
+     "type": "view",
+     "layout": "border",
+     "spacing": 0,
+     "components": [
+      {
+       "type": "view",
+       "layout": "inline",
+       "direction": "vertical",
+       "spacing": 11,
+       "components": [
+        {
+         "type": "view",
+         "layout": "border",
+         "spacing": 10,
+         "components": [
+          {
+           "type": "imageview",
+           "contenttintcolour": "controlAccentColor",
+           "image": {
+            "type": "symbol",
+            "src": "lock.fill",
+            "size": {
+             "width": 20
+            }
+           },
+           "constraints": {
+            "region": "left",
+            "position": "centre",
+            "size": 28
+           },
+           "id": "lockIcon"
+          },
+          {
+           "type": "view",
+           "layout": "inline",
+           "direction": "vertical",
+           "spacing": 2,
+           "components": [
+            {
+             "type": "label",
+             "text": "Unlock vault",
+             "font": {
+              "size": 16,
+              "weight": "semibold"
+             },
+             "id": "lockTitle",
+             "linebreak": "truncatetail"
+            },
+            {
+             "type": "label",
+             "text": "",
+             "font": {
+              "size": 11
+             },
+             "id": "lockSub",
+             "colour": "secondaryLabelColor",
+             "linebreak": "truncatemiddle"
+            }
+           ],
+           "constraints": {
+            "region": "centre",
+            "stretch": "horizontal"
+           }
+          },
+          {
+           "type": "view",
+           "layout": "inline",
+           "direction": "horizontal",
+           "spacing": 6,
+           "components": [
+            {
+             "id": "touchBtn",
+             "type": "button",
+             "text": "Touch ID  ⌘↩",
+             "shortcut": "⌘↩",
+             "events": [
+              {
+               "triggers": "actioned",
+               "action": {
+                "type": "script",
+                "src": "./bwui-run.sh",
+                "args": [
+                 "unlock-touchid"
+                ],
+                "async": true
+               }
+              }
+             ],
+             "bordered": false,
+             "font": {
+              "size": 13,
+              "weight": "semibold"
+             },
+             "contenttintcolour": "#ffffff",
+             "constraints": {
+              "size": {
+               "width": 150,
+               "height": 30
+              }
+             }
+            }
+           ],
+           "constraints": {
+            "region": "right",
+            "position": "centre"
+           },
+           "id": "touchAction",
+           "hidden": true,
+           "background": "controlAccentColor",
+           "cornerradius": 7,
+           "cliptobounds": true
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "border",
+         "spacing": 10,
+         "components": [
+          {
+           "id": "pwField",
+           "type": "passwordfield",
+           "text": "",
+           "placeholder": "Master password",
+           "textinsets": {
+            "horizontal": 10,
+            "vertical": 6
+           },
+           "constraints": {
+            "region": "centre"
+           },
+           "accessibility": {
+            "label": "Master password"
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "unlock",
+               "{value:rememberChk.checked}"
+              ],
+              "async": true,
+              "variables": {
+               "bwui_secret": "{value:pwField.text}"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "id": "unlockBtn",
+           "type": "button",
+           "text": "Use password  ↩",
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "unlock",
+               "{value:rememberChk.checked}"
+              ],
+              "async": true,
+              "variables": {
+               "bwui_secret": "{value:pwField.text}"
+              }
+             }
+            }
+           ],
+           "constraints": {
+            "region": "right",
+            "position": "centre",
+            "size": {
+             "width": 150
+            }
+           }
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "border",
+         "spacing": 8,
+         "components": [
+          {
+           "type": "view",
+           "layout": "stack",
+           "constraints": {
+            "region": "centre"
+           },
+           "components": [
+            {
+             "id": "rememberChk",
+             "type": "checkbox",
+             "checked": false,
+             "text": "Save in Keychain for Touch ID",
+             "font": {
+              "size": 12
+             }
+            },
+            {
+             "type": "view",
+             "layout": "border",
+             "spacing": 8,
+             "components": [
+              {
+               "id": "forgetBtn",
+               "type": "button",
+               "text": "Turn off Touch ID",
+               "events": [
+                {
+                 "triggers": "actioned",
+                 "action": {
+                  "type": "script",
+                  "src": "./bwui-run.sh",
+                  "args": [
+                   "forget-touchid"
+                  ]
+                 }
+                }
+               ],
+               "bordered": false,
+               "font": {
+                "size": 12
+               },
+               "contenttintcolour": "secondaryLabelColor",
+               "constraints": {
+                "region": "left",
+                "position": "centre"
+               }
+              }
+             ],
+             "id": "forgetRow",
+             "hidden": true
+            }
+           ]
+          },
+          {
+           "id": "lockGenBtn",
+           "type": "button",
+           "text": "Generate  ⌘G",
+           "shortcut": "⌘G",
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "./bwui-run.sh",
+              "args": [
+               "gen-open"
+              ]
+             }
+            }
+           ],
+           "bordered": false,
+           "font": {
+            "size": 12
+           },
+           "contenttintcolour": "secondaryLabelColor",
+           "constraints": {
+            "region": "right",
+            "position": "centre"
+           }
+          }
+         ]
+        }
+       ],
+       "constraints": {
+        "region": "top"
+       }
+      },
+      {
+       "type": "label",
+       "text": "",
+       "font": {
+        "size": 12
+       },
+       "id": "lockMsg",
+       "colour": "secondaryLabelColor",
+       "linebreak": "truncatetail",
+       "constraints": {
+        "region": "bottom"
+       },
+       "hidden": true
+      }
+     ],
+     "id": "lockPane",
+     "hidden": true
+    },
+    {
+     "type": "view",
+     "layout": "inline",
+     "direction": "vertical",
+     "spacing": 12,
+     "components": [
+      {
+       "type": "view",
+       "layout": "border",
+       "spacing": 10,
+       "components": [
+        {
+         "type": "imageview",
+         "contenttintcolour": "systemOrangeColor",
+         "image": {
+          "type": "symbol",
+          "src": "person.crop.circle.badge.exclamationmark",
+          "size": {
+           "width": 20
+          }
+         },
+         "constraints": {
+          "region": "left",
+          "position": "centre",
+          "size": 24
+         }
+        },
+        {
+         "type": "label",
+         "text": "",
+         "font": {
+          "size": 16,
+          "weight": "semibold"
+         },
+         "id": "loginTitle",
+         "linebreak": "truncatetail",
+         "constraints": {
+          "region": "centre",
+          "stretch": "horizontal"
+         }
+        }
+       ]
+      },
+      {
+       "type": "view",
+       "layout": "inline",
+       "direction": "vertical",
+       "spacing": 3,
+       "components": [
+        {
+         "type": "label",
+         "text": "",
+         "font": {
+          "size": 12
+         },
+         "id": "loginBody1",
+         "colour": "secondaryLabelColor",
+         "linebreak": "truncatetail"
+        },
+        {
+         "type": "label",
+         "text": "",
+         "font": {
+          "size": 12
+         },
+         "id": "loginBody2",
+         "colour": "secondaryLabelColor",
+         "linebreak": "truncatetail"
+        }
+       ]
+      },
+      {
+       "type": "view",
+       "layout": "inline",
+       "direction": "horizontal",
+       "spacing": 6,
+       "components": [
+        {
+         "id": "loginBtn",
+         "type": "button",
+         "text": "Sign in via Terminal",
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": {
+            "type": "script",
+            "src": "./bwui-run.sh",
+            "args": [
+             "login-terminal"
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "id": "recheckBtn",
+         "type": "button",
+         "text": "Check again",
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": {
+            "type": "script",
+            "src": "./bwui-run.sh",
+            "args": [
+             "recheck"
+            ],
+            "async": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "id": "loginPane",
+     "hidden": true
+    },
+    {
+     "type": "view",
+     "layout": "border",
+     "spacing": 10,
+     "components": [
+      {
+       "type": "imageview",
+       "contenttintcolour": "controlAccentColor",
+       "image": {
+        "type": "symbol",
+        "src": "shield.lefthalf.filled",
+        "size": {
+         "width": 20
+        }
+       },
+       "constraints": {
+        "region": "left",
+        "position": "centre",
+        "size": 24
+       }
+      },
+      {
+       "type": "label",
+       "text": "Bitwarden…",
+       "font": {
+        "size": 14,
+        "weight": "medium"
+       },
+       "id": "busyLbl",
+       "linebreak": "truncatetail",
+       "constraints": {
+        "region": "centre",
+        "position": "centre",
+        "stretch": "horizontal"
+       }
+      }
+     ],
+     "id": "busyPane"
+    }
+   ]
+  }
+ }
+}

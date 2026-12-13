@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.creamnuts.alfred.bitwarden</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>B1A7E000-0000-4000-8000-000000000002</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B1A7E000-0000-4000-8000-000000000010</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>B1A7E000-0000-4000-8000-000000000003</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B1A7E000-0000-4000-8000-000000000010</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>B1A7E000-0000-4000-8000-000000000010</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B1A7E000-0000-4000-8000-000000000020</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>CreamNuts</string>
+	<key>description</key>
+	<string>Search Bitwarden, copy logins and TOTP codes, and unlock with Touch ID in Alfred 6</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Bitwarden</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:bw_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>1</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>Opening Bitwarden…</string>
+				<key>script</key>
+				<string>/usr/bin/open "alfred://runtrigger/com.creamnuts.alfred.bitwarden/open/" &gt;/dev/null 2&gt;&amp;1 &amp;
+printf '{"items":[{"title":"Bitwarden","subtitle":"Opening Bitwarden…","valid":false}]}\n'</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Search your vault · 금고 검색</string>
+				<key>title</key>
+				<string>Bitwarden</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>B1A7E000-0000-4000-8000-000000000001</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>11</integer>
+				<key>hotmod</key>
+				<integer>1179648</integer>
+				<key>hotstring</key>
+				<string>B</string>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>B1A7E000-0000-4000-8000-000000000002</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>availableviaurlhandler</key>
+				<true/>
+				<key>triggerid</key>
+				<string>open</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>B1A7E000-0000-4000-8000-000000000003</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>launchmode</key>
+				<integer>0</integer>
+				<key>path</key>
+				<string>Vault.alfredui</string>
+				<key>stackview</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>B1A7E000-0000-4000-8000-000000000010</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>./Vault.alfredui/bwui-run.sh after</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>B1A7E000-0000-4000-8000-000000000020</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Bitwarden for Alfred 6
+
+Run `bw login` in Terminal first. Open the vault with `bw` or ⌘⇧B. Change Language above to switch between English and Korean. System uses Korean for a Korean Mac and English otherwise.
+
+- Enter your master password and press ↩. To enable Touch ID, opt in to Keychain storage. Use ⌘↩ on subsequent visits.
+- Type to filter. ↑ ↓ select an item. ↩ copies the primary field and closes the window.
+- ⌘U username · ⌘T TOTP · ⌘O copy password and open site · ⌥↩ paste
+- ⌘1–6 tabs · ⌘I reveal · ⌘S favorite · ⌘R sync · ⌘L lock · ⌘G generate
+
+Uses the local Bitwarden CLI server. Other local processes can access an unlocked vault. Touch ID is a workflow-level check. Use only on a trusted Mac.
+
+## 한국어
+
+터미널에서 `bw login` 후 `bw` 또는 ⌘⇧B로 엽니다. 위 언어 설정에서 한국어 또는 영어를 고를 수 있습니다.
+
+- 마스터 비밀번호를 입력하고 ↩를 누릅니다. 키체인 저장에 동의하면 다음부터 ⌘↩로 Touch ID 인증을 시작할 수 있습니다.
+- ↑ ↓ 항목 이동 · ↩ 복사 후 닫기 · ⌘U 사용자명 · ⌘T 인증 코드 · ⌘O 비밀번호 복사 후 사이트 열기 · ⌥↩ 붙여넣기
+- ⌘1–6 탭 · ⌘I 보기 · ⌘S 즐겨찾기 · ⌘R 동기화 · ⌘L 잠금 · ⌘G 생성기
+
+잠금 해제 중에는 다른 로컬 프로세스가 CLI 금고에 접근할 수 있습니다. Touch ID 확인은 워크플로우 안에서 적용됩니다. 신뢰하는 Mac에서만 사용하세요.
+
+Independent project built with AI assistance. AI의 도움으로 개발한 비공식 프로젝트입니다.
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>B1A7E000-0000-4000-8000-000000000001</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>B1A7E000-0000-4000-8000-000000000002</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>180</integer>
+		</dict>
+		<key>B1A7E000-0000-4000-8000-000000000003</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>300</integer>
+		</dict>
+		<key>B1A7E000-0000-4000-8000-000000000010</key>
+		<dict>
+			<key>xpos</key>
+			<integer>300</integer>
+			<key>ypos</key>
+			<integer>200</integer>
+		</dict>
+		<key>B1A7E000-0000-4000-8000-000000000020</key>
+		<dict>
+			<key>xpos</key>
+			<integer>560</integer>
+			<key>ypos</key>
+			<integer>200</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>auto</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>System · 시스템 언어</string>
+						<string>auto</string>
+					</array>
+					<array>
+						<string>English</string>
+						<string>en</string>
+					</array>
+					<array>
+						<string>한국어</string>
+						<string>ko</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Reopen the vault to apply · 다음에 열 때 적용</string>
+			<key>label</key>
+			<string>Language · 언어</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>bw_language</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>bw</string>
+				<key>placeholder</key>
+				<string>bw</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Open the vault · 금고 창 열기</string>
+			<key>label</key>
+			<string>Keyword · 키워드</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>bw_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Allow Touch ID · Touch ID 사용 허용</string>
+			</dict>
+			<key>description</key>
+			<string>Enable optional Keychain storage · 키체인 저장 옵션 표시</string>
+			<key>label</key>
+			<string>Touch ID</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>touchid</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>60</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Off · 끔</string>
+						<string>0</string>
+					</array>
+					<array>
+						<string>5 min · 5분</string>
+						<string>5</string>
+					</array>
+					<array>
+						<string>15 min · 15분</string>
+						<string>15</string>
+					</array>
+					<array>
+						<string>30 min · 30분</string>
+						<string>30</string>
+					</array>
+					<array>
+						<string>1 h · 1시간</string>
+						<string>60</string>
+					</array>
+					<array>
+						<string>4 h · 4시간</string>
+						<string>240</string>
+					</array>
+					<array>
+						<string>8 h · 8시간</string>
+						<string>480</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>After workflow inactivity · 워크플로우 미사용 시간</string>
+			<key>label</key>
+			<string>Auto-lock · 자동 잠금</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>autolock_mins</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Lock vault · 금고 잠금</string>
+			</dict>
+			<key>description</key>
+			<string>Lock the CLI vault with your Mac · Mac이 잠기면 CLI 금고도 잠금</string>
+			<key>label</key>
+			<string>Screen lock · 화면 잠금</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>lock_on_screen_lock</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>30</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Off · 끔</string>
+						<string>0</string>
+					</array>
+					<array>
+						<string>10 s · 10초</string>
+						<string>10</string>
+					</array>
+					<array>
+						<string>30 s · 30초</string>
+						<string>30</string>
+					</array>
+					<array>
+						<string>1 min · 1분</string>
+						<string>60</string>
+					</array>
+					<array>
+						<string>2 min · 2분</string>
+						<string>120</string>
+					</array>
+					<array>
+						<string>5 min · 5분</string>
+						<string>300</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Clear unchanged copies after · 복사한 값 삭제 시간</string>
+			<key>label</key>
+			<string>Clipboard · 클립보드</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>clipboard_secs</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>30</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Off · 끔</string>
+						<string>0</string>
+					</array>
+					<array>
+						<string>5 min · 5분</string>
+						<string>5</string>
+					</array>
+					<array>
+						<string>15 min · 15분</string>
+						<string>15</string>
+					</array>
+					<array>
+						<string>30 min · 30분</string>
+						<string>30</string>
+					</array>
+					<array>
+						<string>1 h · 1시간</string>
+						<string>60</string>
+					</array>
+					<array>
+						<string>4 h · 4시간</string>
+						<string>240</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Sync on open if the last sync is older · 마지막 동기화 이후 경과 시간</string>
+			<key>label</key>
+			<string>Auto-sync · 자동 동기화</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>sync_mins</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>8087</string>
+				<key>placeholder</key>
+				<string>8087</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Local bw serve port · 로컬 CLI 포트 (127.0.0.1)</string>
+			<key>label</key>
+			<string>Port · 포트</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>bwport</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>/opt/homebrew/bin/bw</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Leave blank to detect bw · 비우면 자동으로 찾습니다</string>
+			<key>label</key>
+			<string>CLI path · bw 경로</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>bw_path</string>
+		</dict>
+	</array>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>0.1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/CreamNuts/alfred-bitwarden</string>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+{
+  "genBtn": ["Generate", "생성기"],
+  "syncBtn": ["Sync", "동기화"],
+  "lockBtn": ["Lock", "잠금"],
+  "webBtn": ["Web vault", "웹 볼트"],
+  "pasteBtn": ["Paste  ⌥↩", "붙여넣기  ⌥↩"],
+  "revealHint": ["⌘I Reveal", "⌘I 보기"],
+  "lockTitle": ["Unlock vault", "금고 잠금 해제"],
+  "touchBtn": ["Touch ID  ⌘↩", "Touch ID로 열기  ⌘↩"],
+  "unlockBtn": ["Use password  ↩", "비밀번호로 열기  ↩"],
+  "rememberChk": ["Save in Keychain for Touch ID", "Touch ID 사용을 위해 키체인에 저장"],
+  "forgetBtn": ["Turn off Touch ID", "Touch ID 끄기"],
+  "lockGenBtn": ["Generate  ⌘G", "생성기  ⌘G"],
+  "loginBtn": ["Sign in via Terminal", "터미널에서 로그인"],
+  "recheckBtn": ["Check again", "다시 확인"]
+}

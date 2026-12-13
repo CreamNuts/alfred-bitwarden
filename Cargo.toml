@@ -1,0 +1,27 @@
+[package]
+name = "bwui"
+version = "0.1.0"
+edition = "2024"
+description = "Bitwarden vault inside one Alfred 6 native window: search, copy, TOTP, Touch ID unlock"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+security-framework = "3"
+core-foundation = "0.10"
+core-foundation-sys = "0.8"
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSString", "NSError", "NSArray"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard", "NSPasteboardItem"] }
+objc2-local-authentication = { version = "0.3", default-features = false, features = ["std", "block2", "LAContext", "LAError"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
