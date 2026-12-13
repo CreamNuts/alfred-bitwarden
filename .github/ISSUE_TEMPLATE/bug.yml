@@ -1,0 +1,37 @@
+name: Bug report · 버그 제보
+description: Report unexpected behavior using fictional data. 예시 데이터로 재현한 문제를 알려 주세요.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Do not paste vault contents, account details, URLs, session keys, TOTP codes or raw logs. Use [private reporting](https://github.com/CreamNuts/alfred-bitwarden/security/advisories/new) for security issues.
+
+        공개 이슈입니다. 실제 금고 정보, 계정, 주소, 세션 키, 인증 코드나 로그를 올리지 마세요. 한국어로 작성해도 됩니다.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions · 버전
+      description: Workflow, Alfred, macOS, Bitwarden CLI and Apple Silicon or Intel
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Workflow language · 언어
+      options:
+        - System
+        - English
+        - 한국어
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce · 재현 방법
+      description: Use a test account and sample items only.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior · 예상 결과와 실제 결과
+    validations:
+      required: true
